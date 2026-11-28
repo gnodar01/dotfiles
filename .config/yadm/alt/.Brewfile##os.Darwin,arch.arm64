@@ -196,6 +196,8 @@ brew "atuin"
 
 ## Utils                                                   ##
 
+# Media player based on MPlayer and mplayer2
+brew "mpv"
 # Securely transfers data between computers
 #brew "magic-wormhole"
 # Remote terminal application
@@ -253,6 +255,12 @@ cask "hammerspoon"
 cask "firefox"
 # Application launcher and productivity software
 cask "alfred"
+# Software for Logitech devices
+cask "logi-options+", args: { require_sha: false, appdir: "/Applications" }
+# Tool to reverse the direction of scrolling
+cask "scroll-reverser"
+# Multimedia player
+cask "vlc"
 
 # Host-based application firewall
 #cask "little-snitch"
