@@ -275,6 +275,10 @@ cask "claude-code" # stable release (~ 1wk behind latest)
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
 
+# Tryouts
+# Keyboard shortcuts for every button on your screen (vimac replacement)
+cask "homerow"
+
 #############################################################
 # Mac App Store                                             #
 #############################################################
