@@ -277,10 +277,12 @@ cask "claude-code" # stable release (~ 1wk behind latest)
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
 
-# Tryouts
+# Extras
 
 # Native desktop client for WhatsApp
 cask "whatsapp"
+# Knowledge base that works on top of a local folder of plain text Markdown files
+cask "obsidian"
 
 #############################################################
 # Mac App Store                                             #
