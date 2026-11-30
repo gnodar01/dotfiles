@@ -261,6 +261,8 @@ cask "logi-options+", args: { require_sha: false, appdir: "/Applications" }
 cask "scroll-reverser"
 # Multimedia player
 cask "vlc"
+# Keyboard shortcuts for every button on your screen (vimac replacement)
+cask "homerow"
 
 # Host-based application firewall
 #cask "little-snitch"
@@ -276,8 +278,9 @@ cask "claude-code" # stable release (~ 1wk behind latest)
 cask "codex"
 
 # Tryouts
-# Keyboard shortcuts for every button on your screen (vimac replacement)
-cask "homerow"
+
+# Native desktop client for WhatsApp
+cask "whatsapp"
 
 #############################################################
 # Mac App Store                                             #
