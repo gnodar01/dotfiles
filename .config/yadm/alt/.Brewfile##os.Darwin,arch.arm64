@@ -283,6 +283,8 @@ cask "codex"
 cask "whatsapp"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
+# Music streaming service
+cask "spotify", args: { require_sha: false }
 
 #############################################################
 # Mac App Store                                             #
