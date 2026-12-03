@@ -1,3 +1,25 @@
+#############################################################
+# General Info                                              #
+#############################################################
+#
+# Common set of brew definitions to use across machines
+# Brewfiles are just ruby code, to use this:
+#
+# ```
+# def load_brewfile(path)
+#   full_path = File.expand_path(path)
+#   return unless File.file?(full_path)
+# 
+#   instance_eval(File.read(full_path), full_path)
+# end
+# 
+# load_brewfile("~/superhome/config/brew/.Brewfile.common")
+# ```
+#
+#############################################################
+# Usage                                                     #
+#############################################################
+#
 # `brew bundle` = `brew bundle install`
 # `brew bundle install`
 #   `brew bundle --global`: install from `~/.Brewfile`
