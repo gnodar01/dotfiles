@@ -13,7 +13,7 @@
 #   instance_eval(File.read(full_path), full_path)
 # end
 # 
-# load_brewfile("~/superhome/config/brew/.Brewfile.common")
+# load_brewfile("~/superhome/config/brew/common.Brewfile")
 # ```
 #
 #############################################################
