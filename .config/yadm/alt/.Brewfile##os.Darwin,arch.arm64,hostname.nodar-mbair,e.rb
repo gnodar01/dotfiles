@@ -6,3 +6,6 @@ def load_brewfile(path)
 end
 
 load_brewfile("~/superhome/config/brew/.Brewfile.common")
+
+# Video communication and virtual meeting platform
+cask "zoom"
