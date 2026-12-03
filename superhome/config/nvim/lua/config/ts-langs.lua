@@ -40,4 +40,5 @@ return {
   'readline',
   'regex',
   'svelte',
+  'nix',
 }
