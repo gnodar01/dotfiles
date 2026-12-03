@@ -8,4 +8,4 @@ end
 load_brewfile("~/superhome/config/brew/common.Brewfile")
 
 # Video communication and virtual meeting platform
-#cask "zoom"
+cask "zoom", args: { appdir: "/Applications" }
