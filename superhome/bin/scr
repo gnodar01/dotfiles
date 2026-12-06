@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+
+# scr: open a fresh scratch file in $TMPDIR/scratch_ng with an editor,
+# then print its path on exit.
+
+set -u
+
+dir="${TMPDIR:-/tmp}"
+dir="${dir%/}/scratch_ng"
+mkdir -p "$dir" || exit 1
+
+# mktemp requires the X's at the end of the template on macOS (BSD)
+file="$(mktemp "$dir/$(date +%y_%m_%d_%H_%M_%S).XXX")" || exit 1
+
+if [ -n "${EDITOR:-}" ] && command -v "${EDITOR%% *}" >/dev/null 2>&1; then
+  # shellcheck disable=SC2086  # allow EDITOR with args, e.g. "code -w"
+  $EDITOR "$file"
+elif command -v nvim >/dev/null 2>&1; then
+  nvim "$file"
+elif command -v vim >/dev/null 2>&1; then
+  vim "$file"
+else
+  echo "scr: no editor found (set \$EDITOR, or install nvim/vim)" >&2
+  exit 1
+fi
+
+echo "$file"
