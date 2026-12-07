@@ -6,3 +6,6 @@ def load_brewfile(path)
 end
 
 load_brewfile("~/superhome/config/brew/common.Brewfile")
+
+# Open-source (bio) image processing package
+cask "fiji"
