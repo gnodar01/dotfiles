@@ -31,10 +31,19 @@ setopt hist_ignore_space      # ignore commands that start with space
 setopt hist_verify            # show command with history expansion to user before running it
 setopt share_history          # share command history data
 
-
-PATH="$SUPERHOME/bin:$PATH"
+# Prepend to PATH only if it isn't already there.
+#
+# ":$PATH:"            wrap PATH in colons so every entry, including the first
+#                      and last, is delimited on both sides (":a:b:c:").
+# != *":dir:"*         glob match: true when ":dir:" does NOT appear anywhere
+#                      in the wrapped PATH. Matching the colons too prevents
+#                      false hits on partial names (e.g. /opt/bin vs /opt/bin2).
+# [[ ... ]] && cmd     run cmd only if the test succeeded (i.e. dir is missing).
+#
 # poetry, virtualenv, and others
-PATH="$HOME/.local/bin:$PATH"
+[[ ":$PATH:" != *":$HOME/.local/bin:"* ]] && PATH="$HOME/.local/bin:$PATH"
+# superhome's bin first of all
+[[ ":$PATH:" != *":$SUPERHOME/bin:"* ]] && PATH="$SUPERHOME/bin:$PATH"
 
 
 # https://superuser.com/questions/1563825/is-there-a-zsh-equivalent-to-the-bash-help-builtin

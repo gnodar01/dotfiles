@@ -1,3 +1,6 @@
+# pixi comes before in case pixi global tools utilized
+[[ ":$PATH:" != *":$HOME/.pixi/bin:"* ]] && PATH="$HOME/.pixi/bin:$PATH"
+
 source $SUPERHOME/config/zsh/.zshrc.common
 
 eval "$(pixi completion --shell zsh)"

@@ -1,3 +1,6 @@
+# pixi comes before in case pixi global tools utilized
+[[ ":$PATH:" != *":$HOME/.pixi/bin:"* ]] && PATH="$HOME/.pixi/bin:$PATH"
+
 source $SUPERHOME/config/zsh/.zshrc.common
 
 # 1Password ssh agent
@@ -27,17 +30,17 @@ loadrvm() {
 
 # docker
 # set in settings -> advanced -> User
-PATH="$PATH:$HOME/.docker/bin"
+[[ ":$PATH:" != *":$HOME/.docker/bin:"* ]] && PATH="$HOME/.docker/bin:$PATH"
 
 # rust
-PATH="$HOME/.cargo/bin:$PATH"
+[[ ":$PATH:" != *":$HOME/.cargo/bin:"* ]] && PATH="$HOME/.cargo/bin:$PATH"
 
 eval "$(pixi completion --shell zsh)"
 
 export VOLTA_HOME="$HOME/.volta"
-export PATH="$VOLTA_HOME/bin:$PATH"
 # https://docs.volta.sh/advanced/pnpm
 export VOLTA_FEATURE_PNPM=1
+[[ ":$PATH:" != *":$VOLTA_HOME/bin:"* ]] && PATH="$VOLTA_HOME/bin:$PATH"
 
 # ngrok completions
 #if command -v ngrok &>/dev/null; then
@@ -45,5 +48,4 @@ export VOLTA_FEATURE_PNPM=1
 #fi
 
 # current directory in path (should be last)
-PATH="$PATH:."
-
+[[ ":$PATH:" != *":.:"* ]] && PATH="$PATH:."

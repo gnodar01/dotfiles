@@ -1,3 +1,6 @@
+# pixi comes before in case pixi global tools utilized
+[[ ":$PATH:" != *":$HOME/.pixi/bin:"* ]] && PATH="$HOME/.pixi/bin:$PATH"
+
 source $SUPERHOME/config/zsh/.zshrc.common
 
 # 1Password ssh agent
@@ -23,10 +26,10 @@ alias docker="podman"
 eval "$(pixi completion --shell zsh)"
 
 export VOLTA_HOME="$HOME/.volta"
-export PATH="$VOLTA_HOME/bin:$PATH"
+[[ ":$PATH:" != *":$VOLTA_HOME/bin:"* ]] && PATH="$VOLTA_HOME/bin:$PATH"
 # https://docs.volta.sh/advanced/pnpm
 export VOLTA_FEATURE_PNPM=1
 #eval "$(volta completions zsh)"
 
 # EOF
-PATH="$PATH:."
+[[ ":$PATH:" != *":.:"* ]] && PATH="$PATH:."

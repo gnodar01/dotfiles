@@ -1,3 +1,6 @@
+# pixi comes before in case pixi global tools utilized
+[[ ":$PATH:" != *":$HOME/.pixi/bin:"* ]] && PATH="$HOME/.pixi/bin:$PATH"
+
 source $SUPERHOME/config/zsh/.zshrc.common
 
 alias hn="clx"
@@ -11,10 +14,10 @@ alias hn="clx"
 #if [ -f '$HOME/google-cloud-sdk/completion.zsh.inc' ]; then . '$HOME/google-cloud-sdk/completion.zsh.inc'; fi
 #
 # brew doctor recommends this
-PATH="/usr/local/sbin:$PATH"
+[[ ":$PATH:" != *":/usr/local/sbin:"* ]] && PATH="/usr/local/sbin:$PATH"
 
 # this favors gnu grep by putting it earlier in the path than system grep
-PATH="/usr/local/opt/grep/libexec/gnubin:$PATH"
+[[ ":$PATH:" != *":/usr/local/opt/grep/libexec/gnubin:"* ]] && PATH="/usr/local/opt/grep/libexec/gnubin:$PATH"
 
 # Docker
 alias docker="podman"
@@ -22,10 +25,10 @@ alias docker="podman"
 eval "$(pixi completion --shell zsh)"
 
 export VOLTA_HOME="$HOME/.volta"
-export PATH="$VOLTA_HOME/bin:$PATH"
+[[ ":$PATH:" != *":$VOLTA_HOME/bin:"* ]] && PATH="$VOLTA_HOME/bin:$PATH"
 eval "$(volta completions zsh)"
 
 alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 
 # should always be at EOF
-PATH="$PATH:."
+[[ ":$PATH:" != *":.:"* ]] && PATH="$PATH:."
