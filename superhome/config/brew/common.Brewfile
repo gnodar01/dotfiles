@@ -230,6 +230,8 @@ brew "mpv"
 #brew "parallel"
 # Show ps output as a tree
 #brew "pstree"
+# Terminal Markdown previewer with a GUI-like experience
+brew "leaf-markdown-viewer"
 
 #############################################################
 # Casks                                                     #
