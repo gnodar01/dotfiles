@@ -232,6 +232,8 @@ brew "mpv"
 #brew "pstree"
 # Terminal Markdown previewer with a GUI-like experience
 brew "leaf-markdown-viewer"
+# Create and run Linux containers using lightweight virtual machines
+brew "container"
 
 #############################################################
 # Casks                                                     #
