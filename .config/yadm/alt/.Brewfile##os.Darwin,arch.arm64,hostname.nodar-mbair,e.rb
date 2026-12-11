@@ -9,3 +9,6 @@ load_brewfile("~/superhome/config/brew/common.Brewfile")
 
 # Video communication and virtual meeting platform
 cask "zoom", args: { appdir: "/Applications" }
+
+# Mesh VPN client
+cask "zerotier-one", args: { appdir: "/Applications" }
