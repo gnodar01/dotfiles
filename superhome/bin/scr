@@ -5,12 +5,50 @@
 
 set -u
 
+usage() {
+  cat <<'USAGE'
+Usage: scr [--txt | --md | --no-ft] [-h | --help]
+
+Open a fresh scratch file in $TMPDIR/scratch_ng with $EDITOR (or nvim/vim),
+then print its path on exit.
+
+Options:
+  --md       file ends in .md (default)
+  --txt      file ends in .txt
+  --no-ft    file has no extension
+  -h, --help show this help
+USAGE
+}
+
+ext=".md"
+for arg in "$@"; do
+  case "$arg" in
+    --md) ext=".md" ;;
+    --txt) ext=".txt" ;;
+    --no-ft) ext="" ;;
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    *)
+      echo "scr: unknown argument: $arg" >&2
+      usage >&2
+      exit 2
+      ;;
+  esac
+done
+
 dir="${TMPDIR:-/tmp}"
 dir="${dir%/}/scratch_ng"
 mkdir -p "$dir" || exit 1
 
-# mktemp requires the X's at the end of the template on macOS (BSD)
+# mktemp requires the X's at the end of the template on macOS (BSD),
+# so create the file first, then append the extension.
 file="$(mktemp "$dir/$(date +%y_%m_%d_%H_%M_%S).XXX")" || exit 1
+if [ -n "$ext" ]; then
+  mv "$file" "$file$ext" || exit 1
+  file="$file$ext"
+fi
 
 if [ -n "${EDITOR:-}" ] && command -v "${EDITOR%% *}" >/dev/null 2>&1; then
   # shellcheck disable=SC2086  # allow EDITOR with args, e.g. "code -w"
