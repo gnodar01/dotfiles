@@ -31,5 +31,9 @@ export VOLTA_HOME="$HOME/.volta"
 export VOLTA_FEATURE_PNPM=1
 #eval "$(volta completions zsh)"
 
+# rust
+__RUSTUP_BIN="$(brew --prefix rustup)/bin"
+[[ ":$PATH:" != *":$__RUSTUP_BIN:"* ]] && PATH="$__RUSTUP_BIN:$PATH"
+
 # EOF
 [[ ":$PATH:" != *":.:"* ]] && PATH="$PATH:."
