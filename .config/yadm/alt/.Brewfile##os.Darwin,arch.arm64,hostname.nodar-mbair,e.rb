@@ -12,3 +12,6 @@ cask "zoom", args: { appdir: "/Applications" }
 
 # Mesh VPN client
 cask "zerotier-one", args: { appdir: "/Applications" }
+
+# VPN client
+cask "mullvad-vpn", args: { appdir: "/Applications" }
