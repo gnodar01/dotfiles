@@ -41,4 +41,6 @@ return {
   'regex',
   'svelte',
   'nix',
+  'toml',
+  'rust',
 }

@@ -27,7 +27,8 @@ return {
       vim.api.nvim_create_autocmd('FileType', {
         pattern = { lang },
         callback = function()
-          vim.treesitter.start()
+          -- parser may not be installed yet (async install on first launch)
+          pcall(vim.treesitter.start)
         end,
       })
     end

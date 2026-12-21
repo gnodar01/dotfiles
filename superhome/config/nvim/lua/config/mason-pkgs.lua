@@ -131,6 +131,22 @@ local lsp_definitions = {
     install = 'svelte',
     config = {},
   },
+
+  -- https://rust-analyzer.github.io/
+  -- NOTE: no 'install' section
+  -- installed with `rustup comonent add rust-analyzer`
+  -- to avoid deviation with native toolchain
+  rust_analyzer = {
+    config = {
+      settings = {
+        ['rust-analyzer'] = {
+          check = { command = 'clippy' },
+          cargo = { allFeatures = true },
+          inlayHints = { lifetimeElisionHints = { enable = 'skip_trivial' } },
+        },
+      },
+    },
+  },
 }
 
 -- These go to `nvim-lspconfig` in `plugins/lsp`
@@ -182,6 +198,7 @@ local formatter_definitions = {
   json = { 'fixjson' },
   typescriptreact = { 'eslint_d' },
   cpp = { 'clang-format' },
+  rust = { 'rustfmt' },
 }
 
 -- These go to `conform` to customize defined formatters
@@ -207,9 +224,17 @@ mason_pkgs.formatter_settings = {
 -- These go to `conform` in the `formatters_by_ft`: field.
 mason_pkgs.ft_formatters = formatter_definitions
 
+-- tools provided outside Mason (e.g. via rustup); conform still runs them,
+-- but `mason-tool-installer` must not try to install them
+local non_mason_tools = { rustfmt = true }
+
 local formatters = {}
 for _, frmtrs in pairs(mason_pkgs.ft_formatters) do
-  vim.list_extend(formatters, frmtrs)
+  for _, name in ipairs(frmtrs) do
+    if not non_mason_tools[name] then
+      table.insert(formatters, name)
+    end
+  end
 end
 
 -- Enable the following linters.
