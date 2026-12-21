@@ -134,7 +134,7 @@ local lsp_definitions = {
 
   -- https://rust-analyzer.github.io/
   -- NOTE: no 'install' section
-  -- installed with `rustup comonent add rust-analyzer`
+  -- installed with `rustup component add rust-analyzer`
   -- to avoid deviation with native toolchain
   rust_analyzer = {
     config = {
