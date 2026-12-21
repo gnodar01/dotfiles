@@ -123,6 +123,25 @@ else
   echo "[bootstrap] WARN: $NVIM_SRC not found; skipping nvim link"
 fi
 
+# 1b. rust toolchain components (nvim: rust-analyzer LSP, clippy on-save, rustfmt via
+# conform). Runs before nvim provisioning so they exist on first launch. Homebrew's
+# rustup is keg-only and ships no toolchain, so put its bin on PATH (this script is
+# non-interactive and doesn't load .zshrc) and install a default toolchain if none.
+# No rustup (e.g. the Linux test container) -> skipped.
+if ! command -v rustup >/dev/null 2>&1 && command -v brew >/dev/null 2>&1; then
+  __rustup_bin="$(brew --prefix rustup 2>/dev/null)/bin"
+  [ -x "$__rustup_bin/rustup" ] && PATH="$__rustup_bin:$PATH"
+fi
+if command -v rustup >/dev/null 2>&1; then
+  echo "[bootstrap] rustup: ensuring toolchain + components"
+  rustup toolchain list 2>/dev/null | grep -q . || rustup default stable \
+    || echo "[bootstrap] WARN: rustup default stable failed"
+  rustup component add rust-analyzer clippy rustfmt \
+    || echo "[bootstrap] WARN: rustup component add returned non-zero"
+else
+  echo "[bootstrap] rustup not on PATH; skipping rust components"
+fi
+
 if command -v nvim >/dev/null 2>&1 && { [ -e "$NVIM_DST" ] || [ -L "$NVIM_DST" ]; }; then
   # 2. front-load neovim plugin sync (installs plugins that step 3 relies on)
   echo "[bootstrap] syncing neovim plugins (lazy) — may take a while"
